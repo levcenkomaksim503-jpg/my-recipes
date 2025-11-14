@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Максим – портфолио рецептов</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050509;
+      --bg-elevated: #0c0c13;
+      --card-bg: #11111b;
+      --card-soft: #141422;
+      --accent: #ff8b3d;
+      --accent-soft: rgba(255,139,61,0.17);
+      --accent-dark: #f77926;
+      --text: #f7f7ff;
+      --muted: #9090a4;
+      --border-subtle: rgba(255,255,255,0.06);
+      --radius-lg: 18px;
+      --shadow-soft: 0 16px 45px rgba(0,0,0,0.65);
+      --transition-fast: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #141428 0, #050509 52%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 16px 40px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: conic-gradient(from 210deg, #ff8b3d, #ffcc33, #ff5a87, #ff8b3d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 24px;
+      color: #050509;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+    }
+
+    .brand-text p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.02);
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text);
+      transition:
+        background var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.18);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .nav-btn--primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #050509;
+      font-weight: 600;
+    }
+
+    .nav-btn--primary:hover {
+      background: var(--accent-dark);
+    }
+
+    /* HERO */
+
+    .hero {
+      background: radial-gradient(circle at top left, #26263b 0, #11111b 40%, #050509 100%);
+      border-radius: 26px;
+      padding: 20px 20px 18px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+      gap: 18px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero::after {
+      content: "RECIPES";
+      position: absolute;
+      right: 7%;
+      bottom: -36px;
+      font-size: 64px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.03);
+      letter-spacing: 8px;
+      pointer-events: none;
+    }
+
+    .hero-main h2 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .hero-main p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.42);
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+    }
+
+    .hero-side {
+      background: rgba(5,5,15,0.86);
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .hero-highlight {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-highlight span {
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* TOOLBAR */
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #0b0b13;
+      border: 1px solid rgba(255,255,255,0.09);
+      flex: 1;
+      min-width: 210px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    }
+
+    .search input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 14px;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .search input::placeholder {
+      color: rgba(144,144,164,0.8);
+    }
+
+    .search-icon {
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .filter-btn {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(8,8,14,0.9);
+      cursor: pointer;
+      color: var(--muted);
+      transition:
+        background var(--transition-fast),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        color var(--transition-fast);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #050509;
+      border-color: transparent;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* GRID */
+
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero::after {
+        display: none;
+      }
+      .recipes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .recipes-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding: 16px;
+      }
+      .page {
+        padding-inline: 14px;
+      }
+    }
+
+    /* CARD */
+
+    .recipe-card {
+      background: linear-gradient(145deg, var(--card-bg), var(--card-soft));
+      border-radius: var(--radius-lg);
+      padding: 10px 10px 12px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .recipe-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(
+          from 180deg,
+          rgba(255,139,61,0.16),
+          transparent,
+          transparent,
+          rgba(255,255,255,0.06),
+          transparent
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 55px rgba(0,0,0,0.85);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .recipe-card:hover::before {
+      opacity: 1;
+    }
+
+    .recipe-thumb {
+      border-radius: 14px;
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 4px;
+      position: relative;
+      overflow: hidden;
+      transform-origin: center;
+      transition: transform 0.3s ease;
+    }
+
+    .recipe-card:hover .recipe-thumb {
+      transform: scale(1.03);
+    }
+
+    .recipe-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(5,5,10,0.7);
+      color: #fdfdfd;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .recipe-title {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .recipe-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .recipe-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.6);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .recipe-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .recipe-link {
+      font-size: 12px;
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .recipe-link:hover {
+      text-decoration: underline;
+    }
+
+    .rating {
+      font-size: 13px;
+      color: #f7cc4b;
+    }
+
+    .rating span {
+      margin-right: 2px;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* MODAL */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal.hidden {
+      display: none !important;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(15,15,40,0.95), rgba(0,0,0,0.96));
+      backdrop-filter: blur(3px);
+      animation: fadeInBackdrop 0.25s ease forwards;
+    }
+
+    .modal-content {
+      position: relative;
+      background: radial-gradient(circle at top, #19192a 0, #090912 55%, #030307 100%);
+      border-radius: 20px;
+      padding: 18px 18px 14px;
+      box-shadow: 0 26px 70px rgba(0,0,0,0.9);
+      max-width: 640px;
+      width: calc(100% - 32px);
+      max-height: 80vh;
+      overflow-y: auto;
+      z-index: 51;
+      border: 1px solid rgba(255,255,255,0.12);
+      animation: modalPop 0.28s cubic-bezier(0.2, 0.85, 0.3, 1.2) forwards;
+      transform-origin: center;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .modal-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .modal-body h4 {
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .modal-body ul,
+    .modal-body ol {
+      margin-left: 18px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .modal-body li {
+      margin-bottom: 2px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: none;
+      background: rgba(0,0,0,0.6);
+      border-radius: 999px;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: background var(--transition-fast), transform var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      background: rgba(255,255,255,0.12);
+      color: var(--text);
+      transform: scale(1.05);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    @keyframes fadeInBackdrop {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="avatar">M</div>
+        <div class="brand-text">
+          <h1>Максим – рецепты &amp; фуд-портфолио</h1>
+          <p>Домашние блюда, быстрые ужины и простые десерты в одном месте.</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-btn" onclick="scrollToSection('recipes')">Рецепты</button>
+        <button class="nav-btn" onclick="scrollToSection('about')">Обо мне</button>
+        <button class="nav-btn nav-btn--primary" onclick="scrollToSection('contact')">Связаться</button>
+      </nav>
+    </header>
+
+    <section class="hero" id="about">
+      <div class="hero-main">
+        <h2>Привет! Я Максим, собираю свои рецепты в одно портфолио</h2>
+        <p>
+          Здесь мои блюда, которые я реально готовлю: от завтраков до плотных ужинов.
+          Этот сайт можно отправить как портфолио — для стажировки, работы или просто показать свой подход к еде.
+        </p>
+        <div class="chips">
+          <div class="chip">🍳 Быстрые завтраки</div>
+          <div class="chip">🍝 Паста, булгур, курица</div>
+          <div class="chip">🍰 Простые десерты</div>
+        </div>
+        <div class="hero-meta">
+          Сейчас в портфолио <strong><span id="recipes-count">7</span> рецептов</strong> · можно добавлять новые в коде
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="hero-badge">О сайте</div>
+        <p class="hero-highlight">
+          Каждый рецепт здесь — как отдельный мини-проект:
+          <span>время, состав и подача</span> собраны в одном месте.
+        </p>
+        <p class="hero-highlight">
+          В будущем можно добавить:
+          <br>— свои фото
+          <br>— видео-рецепты и соцсети
+          <br>— отдельные страницы под сложные блюда
+        </p>
+      </aside>
+    </section>
+
+    <section class="toolbar">
+      <div class="search">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="text" placeholder="Поиск по названию, ингредиентам или тегам..." />
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="breakfast">Завтрак</button>
+        <button class="filter-btn" data-filter="main">Основное</button>
+        <button class="filter-btn" data-filter="dessert">Десерты</button>
+        <button class="filter-btn" data-filter="15min">До 15 минут</button>
+      </div>
+    </section>
+
+    <section id="recipes" class="recipes-grid">
+
+      <!-- 1. ОМЛЕТ -->
+      <article class="recipe-card"
+        data-category="breakfast"
+        data-time="12"
+        data-tags="омлет яйца сыр завтрак быстрый"
+      >
+        <div class="recipe-thumb"
+             style="background-image:url('https://images.pexels.com/photos/4109998/pexels-photo-4109998.jpeg?auto=compress&cs=tinysrgb&w=800');">
+          <div class="recipe-badge">Завтрак</div>
+        </div>
+        <h3 class="recipe-title">Пышный омлет с сыром</h3>
+        <div class="recipe-meta">
+          <span>⏱ 10–12 минут</span>
+          <span>🥚 Яйца, сыр, молоко</span>
+        </div>
+        <div class="recipe-tags">
+          <span class="tag">быстро</span>
+          <span class="tag">3 ингредиента</span>
+        </div>
+        <div class="recipe-footer">
+          <a class="recipe-link" href="#" target="_blank">Ссылка (если нужна)</a>
+          <div class="rating"><span>★</span> 4.8</div>
+        </div>
+
+        <div class="recipe-full hidden">
+          <h4>Ингредиенты</h4>
+          <ul>
+            <li>3 яйца</li>
+            <li>30–40 г тёртого сыра</li>
+            <li>30 мл молока</li>
+            <li>Соль и перец по вкусу</li>
+            <li>Масло для жарки</li>
+          </ul>
+
+          <h4>Шаги</h4>
+          <ol>
+            <li>Взбить яйца с молоком, солью и перцем.</li>
+            <li>Разогреть сковороду с маслом на среднем огне.</li>
+            <li>Вылить смесь, жарить 1–2 минуты.</li>
+            <li>Посыпать сыром, накрыть крышкой и довести до готовности.</li>
+            <li>Подавать сразу, можно с зеленью и тостами.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 2. ПАСТА С ГРИБАМИ -->
+      <article class="recipe-card"
+        data-category="main"
+        data-time="30"
+        data-tags="паста сливочный соус грибы ужин"
+      >
+        <div class="recipe-thumb"
+             style="background-image:url('https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=800');">
+          <div class="recipe-badge">Основное</div>
+        </div>
+        <h3 class="recipe-title">Паста с грибами в сливочном соусе</h3>
+        <div class="recipe-meta">
+          <span>⏱ 25–30 минут</span>
+          <span>🍝 Паста, сливки, грибы</span>
+        </div>
+        <div class="recipe-tags">
+          <span class="tag">ужин</span>
+          <span class="tag">кремовая</span>
+        </div>
+        <div class="recipe-footer">
+          <a class="recipe-link" href="#" target="_blank">Ссылка (если нужна)</a>
+          <div class="rating"><span>★</span> 4.9</div>
+        </div>
+
+        <div class="recipe-full hidden">
+          <h4>Ингредиенты</h4>
+          <ul>
+            <li>Паста – 200 г</li>
+            <li>Шампиньоны – 150–200 г</li>
+            <li>Сливки 20–30% – 150 мл</li>
+            <li>Чеснок – 1–2 зубчика</li>
+            <li>Соль, перец, масло для жарки</li>
+          </ul>
+
+          <h4>Шаги</h4>
+          <ol>
+            <li>Отварить пасту до состояния al dente.</li>
+            <li>Обжарить грибы с чесноком на масле до золотистого цвета.</li>
+            <li>Влить сливки, приправить, дать соусу немного загустеть.</li>
+            <li>Добавить пасту в сковороду и перемешать.</li>
+            <li>Подавать сразу, можно посыпать пармезаном.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 3. ШОКОЛАДНЫЙ ДЕСЕРТ -->
+      <article class="recipe-card"
+        data-category="dessert"
+        data-time="15"
+        data-tags="десерт шоколад банан без выпечки"
+      >
+        <div class="recipe-thumb"
+             style="background-image:url('https://images.pexels.com/photos/4109993/pexels-photo-4109993.jpeg?auto=compress&cs=tinysrgb&w=800');">
+          <div class="recipe-badge">Десерт</div>
+        </div>
+        <h3 class="recipe-title">Шоколадный десерт с бананом</h3>
+        <div class="recipe-meta">
+          <span>⏱ 10–15 минут</span>
+          <span>🍫 Шоколад, банан, орехи</span>
+        </div>
+        <div class="recipe-tags">
+          <span class="tag">без выпечки</span>
+          <span class="tag">сладкое</span>
+        </div>
+        <div class="recipe-footer">
+          <a class="recipe-link" href="#" target="_blank">Ссылка (если нужна)</a>
+          <div class="rating"><span>★</span> 4.7</div>
+        </div>
+
+        <div class="recipe-full hidden">
+          <h4>Ингредиенты</h4>
+          <ul>
+            <li>1 банан</li>
+            <li>50 г тёмного шоколада</li>
+            <li>Орехи / посыпка по вкусу</li>
+            <li>Немного масла или сливок (для растапливания)</li>
+          </ul>
+
+          <h4>Шаги</h4>
+          <ol>
+            <li>Растопить шоколад на водяной бане или в микроволновке.</li>
+            <li>Нарезать банан кружочками или разрезать вдоль.</li>
+            <li>Полить банан растопленным шоколадом.</li>
+            <li>Посыпать орехами или посыпкой.</li>
+            <li>Охладить пару минут или подать сразу.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 4. БУЛГУР С ОВОЩАМИ И СЫРОМ -->
+      <article class="recipe-card"
+        data-category="main"
+        data-time="20"
+        data-tags="булгур овощи сыр быстрый ужин гарнир"
+      >
+        <div class="recipe-thumb"
+             style="background-image:url('https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=800');">
+          <div class="recipe-badge">Основное</div>
+        </div>
+        <h3 class="recipe-title">Булгур с овощами и сыром</h3>
+        <div class="recipe-meta">
+          <span>⏱ 15–20 минут</span>
+          <span>🥣 Булгур, овощи, сыр</span>
+        </div>
+        <div class="recipe-tags">
+          <span class="tag">быстрый ужин</span>
+          <span class="tag">без заморочек</span>
+        </div>
+        <div class="recipe-footer">
+          <a class="recipe-link" href="#" target="_blank">Ссылка (если нужна)</a>
+          <div class="rating"><span>★</span> 4.8</div>
+        </div>
+
+        <div class="recipe-full hidden">
+          <h4>Ингредиенты</h4>
+          <ul>
+            <li>Булгур — 120–150 г</li>
+            <li>Вода или бульон — 1,5–2 части от объёма булгура</li>
+            <li>Болгарский перец — 1/2 шт</li>
+            <li>Морковь — 1/2 шт</li>
+            <li>Лук — 1/4 шт (по желанию)</li>
+            <li>Оливковое масло — 1 ст.л</li>
+            <li>Сыр (фета / сулугуни / моцарелла) — 50–70 г</li>
+            <li>Зелень — по вкусу</li>
+            <li>Соль, перец</li>
+          </ul>
+
+          <h4>Шаги</h4>
+          <ol>
+            <li>Мелко нарезать лук, морковь и перец.</li>
+            <li>Обжарить лук и морковь на масле 1–2 минуты.</li>
+            <li>Добавить перец, готовить ещё минуту.</li>
+            <li>Добавить булгур, перемешать и слегка прогреть 30–40 секунд.</li>
+            <li>Влить воду/бульон, посолить, довести до кипения.</li>
+            <li>Убавить огонь до минимального, накрыть крышкой и готовить 10–12 минут.</li>
+            <li>Добавить измельчённую зелень и кусочки сыра, перемешать.</li>
+            <li>Накрыть крышкой ещё на 2–3 минуты, чтобы сыр слегка расплавился, и подавать.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 5. КУРИЦА В СЛИВОЧНО-ЧЕСНОЧНОМ СОУСЕ -->
+      <article class="recipe-card"
+        data-category="main"
+        data-time="25"
+        data-tags="курица сливки соус ужин паста рис"
+      >
+        <div class="recipe-thumb"
+             style="background-image:url('https://images.pexels.com/photos/3731474/pexels-photo-3731474.jpeg?auto=compress&cs=tinysrgb&w=800');">
+          <div class="recipe-badge">Основное</div>
+        </div>
+        <h3 class="recipe-title">Курица в сливочно-чесночном соусе</h3>
+        <div class="recipe-meta">
+          <span>⏱ 20–25 минут</span>
+          <span>🍗 Курица, сливки, чеснок</span>
+        </div>
+        <div class="recipe-tags">
+          <span class="tag">ужин</span>
+          <span class="tag">к соусу пасту/рис</span>
+        </div>
+        <div class="recipe-footer">
+          <a class="recipe-link" href="#" target="_blank">Ссылка (если нужна)</a>
+          <div class="rating"><span>★</span> 5.0</div>
+        </div>
+
+        <div class="recipe-full hidden">
+          <h4>Ингредиенты</h4>
+          <ul>
+            <li>Куриное филе — 250–350 г</li>
+            <li>Сливки 15–30% — 120–150 мл</li>
+            <li>Масло (сливочное или растительное) — 1 ст.л</li>
+            <li>Чеснок — 1–2 зубчика</li>
+            <li>Итальянские травы / орегано — 1/2 ч.л</li>
+            <li>Соль, чёрный перец</li>
+            <li>Тёртый сыр (по желанию) — 2 ст.л</li>
+          </ul>
+
+          <h4>Шаги</h4>
+          <ol>
+            <li>Нарезать курицу небольшими кусочками.</li>
+            <li>Обжарить на сильном огне до лёгкой корочки 4–5 минут.</li>
+            <li>Добавить мелко рубленый чеснок и травы, обжарить 20–30 секунд.</li>
+            <li>Влить сливки, убавить огонь до минимума.</li>
+            <li>Тушить 5–7 минут, пока соус немного загустеет.</li>
+            <li>Посолить, поперчить, при желании добавить тёртый сыр и перемешать.</li>
+            <li>Подавать с пастой, рисом, булгуром или пюре.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 6. БЫСТРЫЙ БУРРИТО С КУРИЦЕЙ -->
+      <article class="recipe-card"
+        data-category="main"
+        data-time="20"
+        data-tags="буррито тортилья курица фасоль сыр мексиканское"
+      >
+        <div class="recipe-thumb"
+             style="background-image:url('https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=800');">
+          <div class="recipe-badge">Основное</div>
+        </div>
+        <h3 class="recipe-title">Быстрый буррито с курицей и фасолью</h3>
+        <div class="recipe-meta">
+          <span>⏱ 15–20 минут</span>
+          <span>🌯 Тортилья, курица, фасоль</span>
+        </div>
+        <div class="recipe-tags">
+          <span class="tag">перекус</span>
+          <span class="tag">мексиканский стиль</span>
+        </div>
+        <div class="recipe-footer">
+          <a class="recipe-link" href="#" target="_blank">Ссылка (если нужна)</a>
+          <div class="rating"><span>★</span> 4.9</div>
+        </div>
+
+        <div class="recipe-full hidden">
+          <h4>Ингредиенты</h4>
+          <ul>
+            <li>Пшеничные тортильи — 2–3 шт</li>
+            <li>Готовое куриное мясо или филе — 150–200 г</li>
+            <li>Красная консервированная фасоль — 3–4 ст.л</li>
+            <li>Кукуруза консервированная — 2–3 ст.л</li>
+            <li>Тёртый сыр — 40–50 г</li>
+            <li>Соус (томатный / сальса / сметана) — по вкусу</li>
+            <li>Соль, перец, паприка</li>
+          </ul>
+
+          <h4>Шаги</h4>
+          <ol>
+            <li>Если курица сырая — быстро обжарить нарезанное филе до готовности.</li>
+            <li>Смешать курицу, фасоль, кукурузу, специи и немного соуса.</li>
+            <li>Разложить начинку по тортильям, сверху посыпать сыром.</li>
+            <li>Свернуть тортильи рулетом.</li>
+            <li>Обжарить буррито на сухой сковороде по 1–2 минуты с каждой стороны до румяной корочки.</li>
+            <li>Подавать с дополнительным соусом или сметаной.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 7. ШОКОЛАДНАЯ ОВСЯНКА -->
+      <article class="recipe-card"
+        data-category="breakfast"
+        data-time="10"
+        data-tags="завтрак овсянка шоколад какао молоко сладкое"
+      >
+        <div class="recipe-thumb"
+             style="background-image:url('https://images.pexels.com/photos/1435717/pexels-photo-1435717.jpeg?auto=compress&cs=tinysrgb&w=800');">
+          <div class="recipe-badge">Завтрак</div>
+        </div>
+        <h3 class="recipe-title">Шоколадная овсянка с бананом</h3>
+        <div class="recipe-meta">
+          <span>⏱ 7–10 минут</span>
+          <span>🥣 Овсянка, какао, банан</span>
+        </div>
+        <div class="recipe-tags">
+          <span class="tag">сладкий завтрак</span>
+          <span class="tag">сытно и быстро</span>
+        </div>
+        <div class="recipe-footer">
+          <a class="recipe-link" href="#" target="_blank">Ссылка (если нужна)</a>
+          <div class="rating"><span>★</span> 4.8</div>
+        </div>
+
+        <div class="recipe-full hidden">
+          <h4>Ингредиенты</h4>
+          <ul>
+            <li>Овсяные хлопья — 40–50 г</li>
+            <li>Молоко или вода — 150–200 мл</li>
+            <li>Какао-порошок — 1 ст.л без горки</li>
+            <li>Сахар или мёд — по вкусу</li>
+            <li>1 банан</li>
+            <li>Щепотка соли</li>
+          </ul>
+
+          <h4>Шаги</h4>
+          <ol>
+            <li>Смешать овсянку, молоко (или воду), какао и щепотку соли в маленькой кастрюле.</li>
+            <li>Довести до кипения и варить 3–5 минут до нужной густоты.</li>
+            <li>Подсластить сахаром или мёдом.</li>
+            <li>Переложить кашу в тарелку, сверху выложить нарезанный банан.</li>
+            <li>Можно добавить орехи или тёртый шоколад для красоты.</li>
+          </ol>
+        </div>
+      </article>
+
+    </section>
+
+    <section id="contact" style="margin-top: 32px;">
+      <h2 style="font-size: 20px; margin-bottom: 8px;">Контакты</h2>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 6px;">
+        Куда можно писать по поводу сотрудничества или стажировки:
+      </p>
+      <ul style="font-size: 14px; list-style: disc; padding-left: 18px; color: var(--muted);">
+        <li>Email: <strong>you@example.com</strong></li>
+        <li>Telegram / Instagram: <strong>@твой_ник</strong></li>
+      </ul>
+    </section>
+
+    <footer>
+      Сделано Максимом · обновляй рецепты, фото и ссылки по мере прокачки.
+    </footer>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО -->
+  <div id="recipeModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Закрыть">✕</button>
+      <h3 class="modal-title"></h3>
+      <p class="modal-meta"></p>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.offsetTop - 20,
+        behavior: "smooth"
+      });
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const recipeCards = document.querySelectorAll('.recipe-card');
+    const recipesCountEl = document.getElementById('recipes-count');
+
+    function updateVisibleRecipes() {
+      const searchValue = (searchInput.value || '').toLowerCase().trim();
+      const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+
+      let visibleCount = 0;
+
+      recipeCards.forEach(card => {
+        const title = card.querySelector('.recipe-title').textContent.toLowerCase();
+        const tags = (card.dataset.tags || '').toLowerCase();
+        const category = card.dataset.category;
+        const time = parseInt(card.dataset.time || '999', 10);
+
+        let matchesFilter = true;
+
+        if (activeFilter === 'breakfast' || activeFilter === 'main' || activeFilter === 'dessert') {
+          matchesFilter = category === activeFilter;
+        } else if (activeFilter === '15min') {
+          matchesFilter = time <= 15;
+        }
+
+        const matchesSearch =
+          !searchValue ||
+          title.includes(searchValue) ||
+          tags.includes(searchValue);
+
+        if (matchesFilter && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (recipesCountEl) {
+        recipesCountEl.textContent = visibleCount;
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', updateVisibleRecipes);
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateVisibleRecipes();
+      });
+    });
+
+    updateVisibleRecipes();
+
+    // МОДАЛКА
+    const modal = document.getElementById('recipeModal');
+    const modalTitle = modal.querySelector('.modal-title');
+    const modalMeta = modal.querySelector('.modal-meta');
+    const modalBody = modal.querySelector('.modal-body');
+    const modalCloseBtn = modal.querySelector('.modal-close');
+
+    function openRecipeModal(card) {
+      const title = card.querySelector('.recipe-title')?.textContent || 'Рецепт';
+      const meta = card.querySelector('.recipe-meta')?.textContent || '';
+      const detailsBlock = card.querySelector('.recipe-full');
+
+      modalTitle.textContent = title;
+      modalMeta.textContent = meta;
+
+      if (detailsBlock) {
+        modalBody.innerHTML = detailsBlock.innerHTML;
+      } else {
+        modalBody.innerHTML = '<p>Пока нет подробного описания рецепта 🙂</p>';
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeRecipeModal() {
+      modal.classList.add('hidden');
+    }
+
+    modalCloseBtn.addEventListener('click', closeRecipeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target.classList.contains('modal-backdrop')) {
+        closeRecipeModal();
+      }
+    });
+
+    recipeCards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.recipe-link')) return; // не перехватываем клик по ссылке
+        openRecipeModal(card);
+      });
+    });
+  </script>
+</body>
+</html>
